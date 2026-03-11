@@ -1,0 +1,79 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Welcome to Havis Print</div>
+    <h1 class="hero-title">Premium Prints for Your Business Success</h1>
+    <p class="hero-subtitle">Fast, reliable, and high-quality printing services tailored for professionals. We bring your brand to life with stunning precision.</p>
+    <div class="hero-btns">
+      <button class="cta-button primary" (click)="router.navigate(['/order'])">Order Now</button>
+      <button class="cta-button secondary" (click)="scrollToAbout()">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about" class="about-section">
+  <div class="container about-grid">
+    <div class="about-image">
+       <img src="assets/havis%20assets/home%20image.jpg" alt="About Havis Print">
+       <div class="experience-badge">
+          <span>10+</span>
+          <p>Years of Experience</p>
+       </div>
+    </div>
+    <div class="about-content">
+       <h3 class="section-tag">About Our Entreprise</h3>
+       <h2>Your Trusted Partner in Professional Printing</h2>
+       <p>Havis Print is more than just a printing company; we are your creative partner. Founded with a passion for quality and a commitment to excellence, we've helped thousands of businesses make their mark with premium print products.</p>
+       <p>From the smallest business cards to the largest outdoor banners, our state-of-the-art technology ensures that every detail is perfect. We pride ourselves on our fast turnaround times and personalized service.</p>
+       
+       <div class="features-list">
+          <div class="feature-item">
+             <i class="cil-check-circle"></i>
+             <span>High-Quality Materials</span>
+          </div>
+          <div class="feature-item">
+             <i class="cil-clock"></i>
+             <span>Fast Delivery Systems</span>
+          </div>
+          <div class="feature-item">
+             <i class="cil-smile"></i>
+             <span>Customer Satisfaction Guarantee</span>
+          </div>
+       </div>
+       
+       <button class="read-more-btn" (click)="router.navigate(['/contact'])">Work With Us</button>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <h3 class="section-tag">Our Services</h3>
+      <h2>Our Print Products</h2>
+      <p>Explore our wide range of custom printing options tailored to your needs.</p>
+    </div>
+    
+    <div class="product-grid">
+      <div class="product-card" *ngFor="let product of products.slice(0, 8)">
+        <div class="card-image">
+          <img [src]="product.image" [alt]="product.title">
+          <div class="image-overlay">
+            <button class="small-cta" (click)="router.navigate(['/products'], {queryParams: {category: product.title}})">View Details</button>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.description }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="view-all-container">
+       <button class="view-all-btn" (click)="router.navigate(['/products'])">View All Products <i class="cil-arrow-right"></i></button>
+    </div>
+  </div>
+</section>

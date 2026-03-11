@@ -1,0 +1,39 @@
+<c-card class="mb-4">
+  <c-card-header>
+    <strong>Clients</strong>
+    <small class="ms-2 text-muted">Auto-registered from orders (phone = primary key)</small>
+  </c-card-header>
+  <c-card-body>
+    <div *ngIf="loading" class="text-center my-5">
+      <c-spinner color="primary"></c-spinner>
+    </div>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <table *ngIf="!loading && !error" bordered cTable hover responsive>
+      <thead cTableColor="light">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>📞 Phone (Primary Key)</th>
+          <th>Email</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let client of clients; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td><strong>{{ client.name }}</strong></td>
+          <td>
+            <strong class="text-primary">{{ client.phone }}</strong>
+            <a [href]="'tel:' + client.phone" class="ms-2 btn btn-sm btn-outline-success py-0">Call</a>
+          </td>
+          <td>{{ client.email || '-' }}</td>
+          <td>{{ client.createdAt | date:'mediumDate' }}</td>
+        </tr>
+        <tr *ngIf="clients.length === 0">
+          <td colspan="5" class="text-center py-4 text-muted">No clients yet. They appear automatically when an order is placed.</td>
+        </tr>
+      </tbody>
+    </table>
+  </c-card-body>
+</c-card>

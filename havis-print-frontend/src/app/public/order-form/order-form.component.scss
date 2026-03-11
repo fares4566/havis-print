@@ -1,0 +1,333 @@
+// Colors
+$primary-color: #2F80ED;
+$secondary-color: #1a2a40;
+$danger-color: #e74c3c;
+$success-color: #2ecc71;
+$bg-light: #f4f6f9;
+$border-color: #e1e4e8;
+
+.order-page-wrapper {
+    background-color: $bg-light;
+    min-height: 100vh;
+    padding: 4rem 1rem;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.order-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: $secondary-color;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+}
+
+// Alerts
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideDown 0.3s ease;
+
+    .icon {
+        font-size: 1.5rem;
+    }
+
+    p {
+        margin: 0;
+        font-weight: 500;
+        font-size: 1.1rem;
+    }
+
+    &.success-alert {
+        background-color: rgba($success-color, 0.1);
+        border: 1px solid rgba($success-color, 0.3);
+        color: darken($success-color, 15%);
+    }
+
+    &.error-alert {
+        background-color: rgba($danger-color, 0.1);
+        border: 1px solid rgba($danger-color, 0.3);
+        color: darken($danger-color, 10%);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Forms
+.form-section {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    margin-bottom: 2rem;
+
+    h3 {
+        font-size: 1.5rem;
+        color: $secondary-color;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .section-desc {
+        color: #777;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+    }
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+
+    .form-group {
+        flex: 1;
+        min-width: 250px;
+
+        &.full-width {
+            flex: 1 1 100%;
+        }
+    }
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: $secondary-color;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s;
+    background-color: #fcfcfc;
+
+    &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+        background-color: white;
+    }
+
+    &.is-invalid {
+        border-color: $danger-color;
+        background-color: rgba($danger-color, 0.02);
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+        }
+    }
+}
+
+.error-msg {
+    color: $danger-color;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    font-weight: 500;
+}
+
+// Upload Area
+.upload-group {
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed $border-color;
+}
+
+.file-upload-wrapper {
+    input[type="file"] {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px dashed #ccc;
+        border-radius: 6px;
+        background: #f9f9f9;
+        cursor: pointer;
+    }
+}
+
+// Items List
+.item-card {
+    background: #fafafa;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+
+    .item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+
+        h4 {
+            margin: 0;
+            color: $secondary-color;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: $danger-color;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+
+            &:hover {
+                opacity: 0.7;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .product-preview {
+        margin: -0.5rem 0 1.5rem 0;
+        text-align: center;
+        background: #fff;
+        padding: 1rem;
+        border-radius: 6px;
+        border: 1px solid #eee;
+        min-height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .preview-thumb {
+            max-height: 120px;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+            transition: opacity 0.3s ease;
+        }
+    }
+}
+
+// Buttons
+.btn-secondary {
+    background: transparent;
+    color: $primary-color;
+    border: 2px dashed $primary-color;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+
+    &:hover {
+        background: rgba($primary-color, 0.05);
+    }
+}
+
+.order-summary-panel {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    bottom: 2rem;
+    border: 2px solid $primary-color;
+
+    .summary-details {
+        display: flex;
+        flex-direction: column;
+
+        .total-label {
+            color: #666;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .total-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: $secondary-color;
+            margin: 0.2rem 0;
+        }
+
+        .total-note {
+            color: #888;
+            font-size: 0.75rem;
+        }
+    }
+
+    .submit-btn {
+        background: $primary-color;
+        color: white;
+        border: none;
+        padding: 1.2rem 3rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(47, 128, 237, 0.4);
+        transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+
+        &:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(47, 128, 237, 0.6);
+            background: darken($primary-color, 5%);
+        }
+
+        &:disabled {
+            background: #ccc;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .order-summary-panel {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+
+        .submit-btn {
+            width: 100%;
+        }
+    }
+}

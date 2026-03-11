@@ -1,0 +1,112 @@
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <c-card>
+      <c-card-header>
+        <strong>{{ editingProductId ? 'Edit Product' : 'Add New Product' }}</strong>
+      </c-card-header>
+      <c-card-body>
+        <form cForm (ngSubmit)="saveProduct()">
+          <div class="mb-3">
+            <label cLabel>Name *</label>
+            <input cFormControl required [(ngModel)]="newProduct.name" name="name" placeholder="E.g., Matte Business Cards" />
+          </div>
+          <div class="mb-3">
+            <label cLabel>Category *</label>
+            <select cSelect required [(ngModel)]="newProduct.category" name="category">
+              <option value="" disabled>-- Select Category --</option>
+              <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label cLabel>Base Price *</label>
+            <c-input-group>
+              <span cInputGroupText>$</span>
+              <input cFormControl required type="number" [(ngModel)]="newProduct.basePrice" name="basePrice" placeholder="0.00" />
+            </c-input-group>
+          </div>
+          <div class="mb-3">
+            <label cLabel>Size (Optional)</label>
+            <input cFormControl [(ngModel)]="newProduct.size" name="size" placeholder="E.g., 3.5 x 2 inches" />
+          </div>
+          <div class="mb-3">
+            <label cLabel>Description (Optional)</label>
+            <textarea cFormControl rows="2" [(ngModel)]="newProduct.description" name="description" placeholder="Product details..."></textarea>
+          </div>
+          <div class="mb-3">
+            <label cLabel>Product Image</label>
+            <input #fileInput type="file" cFormControl (change)="onFileSelected($event)" accept="image/*" />
+            <div *ngIf="imagePreview" class="mt-2 text-center border rounded p-2 bg-light">
+              <img [src]="imagePreview" alt="Preview" style="max-height: 100px; max-width: 100%; border-radius: 4px;" />
+            </div>
+          </div>
+          
+          <div class="d-grid gap-2">
+            <button cButton color="primary" type="submit" [disabled]="submitting">
+              {{ submitting ? 'Processing...' : (editingProductId ? 'Save Changes' : 'Add Product') }}
+            </button>
+            <button *ngIf="editingProductId" cButton color="secondary" type="button" (click)="cancelEdit()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </c-card-body>
+    </c-card>
+  </div>
+
+  <div class="col-md-8 mb-4">
+    <c-card>
+      <c-card-header>
+        <strong>Products List</strong>
+        <small class="ms-2 text-muted">{{ products.length }} total</small>
+      </c-card-header>
+      <c-card-body>
+        <div *ngIf="loading" class="text-center my-4">
+          <c-spinner color="primary"></c-spinner>
+        </div>
+        <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+        <table *ngIf="!loading && !error" bordered cTable hover responsive>
+          <thead cTableColor="light">
+            <tr>
+              <th style="width: 80px;">Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Base Price</th>
+              <th>Size</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let prod of products" class="align-middle">
+              <td>
+                <img [src]="getImgUrl(prod.image)" alt="Product" class="rounded border" style="width: 50px; height: 50px; object-fit: cover;" />
+              </td>
+              <td>
+                <strong>{{ prod.name }}</strong>
+                <div class="small text-muted text-truncate" style="max-width: 200px;">{{ prod.description }}</div>
+              </td>
+              <td>{{ getCategoryName(prod.category) }}</td>
+              <td>${{ prod.basePrice }}</td>
+              <td>{{ prod.size || '-' }}</td>
+              <td>
+                <div class="d-flex gap-1">
+                  <button cButton size="sm" color="info" variant="outline" (click)="editProduct(prod)">
+                    Edit
+                  </button>
+                  <button cButton size="sm" color="danger" variant="outline"
+                    [disabled]="prod._id === deletingId"
+                    (click)="deleteProduct(prod._id || '')">
+                    {{ prod._id === deletingId ? '...' : 'Delete' }}
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="products.length === 0">
+              <td colspan="6" class="text-center py-4 text-muted">No products yet. Add your first product!</td>
+            </tr>
+          </tbody>
+        </table>
+      </c-card-body>
+    </c-card>
+  </div>
+</div>

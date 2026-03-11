@@ -1,0 +1,25 @@
+# Common
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Backend
+havis-print-backend/.env
+havis-print-backend/uploads/
+
+# Frontend
+havis-print-frontend/dist/
+havis-print-frontend/tmp/
+havis-print-frontend/out-tsc/
+havis-print-frontend/bazel-out/
+havis-print-frontend/.angular/cache
+havis-print-frontend/.sass-cache/
+havis-print-frontend/connect.lock
+havis-print-frontend/coverage
+havis-print-frontend/typings

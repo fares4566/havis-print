@@ -1,0 +1,70 @@
+<c-card class="mb-4">
+  <c-card-header>
+    <strong>Orders List</strong> 
+    <small>Manage and Confirm Orders</small>
+  </c-card-header>
+  <c-card-body>
+    <div *ngIf="loading" class="text-center my-5">
+      <c-spinner color="primary"></c-spinner>
+    </div>
+
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+
+    <table *ngIf="!loading && !error" bordered cTable hover responsive>
+      <thead cTableColor="light">
+        <tr>
+          <th>Date</th>
+          <th>Client Name</th>
+          <th>Phone (Call to Confirm)</th>
+          <th>Total Items</th>
+          <th>Total Price</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>{{ order.orderDate | date:'shortDate' }}</td>
+          <td>{{ order.client?.name || 'Guest' }}</td>
+          <td>
+            <strong>{{ order.client?.phone }}</strong>
+            <a *ngIf="order.client?.phone" [href]="'tel:' + order.client?.phone" class="ms-2">
+              (Call)
+            </a>
+          </td>
+          <td>{{ order.items?.length || 0 }} items
+             <div *ngIf="order.items && order.items.length > 0" class="small text-muted">
+               <span *ngFor="let item of order.items; let last = last">
+                 {{ item.product?.name }} (x{{ item.quantity }})<span *ngIf="!last">, </span>
+               </span>
+             </div>
+          </td>
+          <td>${{ order.totalPrice }}</td>
+          <td>{{ order.notes || '-' }}</td>
+          <td>
+            <c-badge [color]="getBadgeColor(order.status)">{{ order.status }}</c-badge>
+          </td>
+          <td>
+            <select
+              cSelect
+              [ngModel]="order.status"
+              (ngModelChange)="updateStatus(order, $event)"
+              size="sm"
+              class="w-auto d-inline-block"
+            >
+              <option *ngFor="let status of orderStatuses" [value]="status">
+                Mark {{ status }}
+              </option>
+            </select>
+          </td>
+        </tr>
+        <tr *ngIf="orders.length === 0">
+          <td colspan="8" class="text-center py-4 text-muted">No orders found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </c-card-body>
+</c-card>

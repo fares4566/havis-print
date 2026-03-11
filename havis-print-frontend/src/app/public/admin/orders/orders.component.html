@@ -1,0 +1,108 @@
+<c-card class="mb-4">
+  <c-card-header>
+    <strong>Orders List</strong>
+    <small class="ms-2 text-muted">{{ orders.length }} total</small>
+  </c-card-header>
+  <c-card-body>
+    <div *ngIf="loading" class="text-center my-5">
+      <c-spinner color="primary"></c-spinner>
+    </div>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <table *ngIf="!loading && !error" bordered cTable hover responsive>
+      <thead cTableColor="light">
+        <tr>
+          <th>Date</th>
+          <th>Client Name</th>
+          <th>📞 Phone</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Change Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let order of orders">
+          <tr class="align-middle">
+            <td>{{ order.orderDate | date:'shortDate' }}</td>
+            <td>{{ order.client?.name || 'Guest' }}</td>
+            <td>
+              <strong class="text-primary">{{ order.client?.phone }}</strong>
+              <a *ngIf="order.client?.phone" [href]="'tel:' + order.client?.phone" class="ms-2 btn btn-sm btn-outline-success py-0">
+                Call
+              </a>
+            </td>
+            <td (click)="order._id ? toggleOrderItems(order._id) : null" style="cursor: pointer;">
+              <span class="badge bg-secondary">{{ order.items?.length || 0 }} items</span>
+              <div *ngIf="order.items && order.items.length > 0" class="small text-muted mt-1">
+                <span *ngFor="let item of order.items; let last = last">
+                  {{ item.product?.name }} ({{ item.product?.category }})<span *ngIf="item.quantity > 1"> ×{{ item.quantity }}</span><span *ngIf="!last">, </span>
+                </span>
+              </div>
+              <small class="text-primary d-block mt-1">Click to view designs ↓</small>
+            </td>
+            <td><strong>${{ order.totalPrice }}</strong></td>
+            <td>{{ order.notes || '-' }}</td>
+            <td>
+              <c-badge [color]="getBadgeColor(order.status)">{{ order.status }}</c-badge>
+            </td>
+            <td>
+              <select
+                cSelect
+                [ngModel]="order.status"
+                (ngModelChange)="updateStatus(order, $event)"
+                class="w-auto"
+              >
+                <option *ngFor="let status of orderStatuses" [value]="status">{{ status }}</option>
+              </select>
+            </td>
+          </tr>
+          <!-- Expanded Items View -->
+          <tr *ngIf="order._id === expandedOrderId" class="bg-light">
+            <td colspan="8">
+              <div class="p-3 border rounded shadow-sm bg-white">
+                <h6 class="border-bottom pb-2 mb-3">Order Items & Designs</h6>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                  <div class="col" *ngFor="let item of order.items">
+                    <c-card class="h-100 shadow-none border">
+                      <c-card-body>
+                        <div class="d-flex align-items-center mb-3">
+                          <div class="flex-grow-1">
+                            <h5 class="mb-0">{{ item.product?.name }} <small class="text-muted">({{ item.product?.category }})</small></h5>
+                            <small class="text-muted">Quantity: {{ item.quantity }} | Unit Price: ${{ item.unitPrice }}</small>
+                          </div>
+                          <div class="text-end">
+                            <strong class="text-primary d-block">${{ item.subtotal }}</strong>
+                          </div>
+                        </div>
+                        
+                        <div *ngIf="item.designFile" class="mt-2">
+                          <p class="small fw-semibold mb-1">Uploaded Design:</p>
+                          <a [href]="getImgUrl(item.designFile)" target="_blank" class="d-block border rounded p-1 text-center bg-light">
+                            <img [src]="getImgUrl(item.designFile)" alt="Design" class="img-fluid rounded" style="max-height: 200px; cursor: zoom-in;">
+                          </a>
+                          <div class="mt-2 text-center">
+                            <a [href]="getImgUrl(item.designFile)" target="_blank" class="btn btn-sm btn-primary">
+                              Download / Open Original
+                            </a>
+                          </div>
+                        </div>
+                        <div *ngIf="!item.designFile" class="text-center py-4 border rounded bg-light text-muted small">
+                          No design file uploaded for this item.
+                        </div>
+                      </c-card-body>
+                    </c-card>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+        <tr *ngIf="orders.length === 0">
+          <td colspan="8" class="text-center py-4 text-muted">No orders yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </c-card-body>
+</c-card>
